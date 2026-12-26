@@ -239,3 +239,14 @@
         box-sizing: border-box;
     }
 }
+/* ABOUT BIOGRAPHY VISIBILITY FIX */
+#about .about-intro p {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    transform: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    color: #b0b0b0;
+    line-height: 1.8;
+}
