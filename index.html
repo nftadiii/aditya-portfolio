@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,7 +8,6 @@
 
     <title>Aditya Maurya | Creative Developer &amp; Computer Science Student</title>
 
-    <!-- SEO -->
     <meta name="description" content="Aditya Maurya — Computer Science student and aspiring developer exploring Rust, JavaScript, TypeScript, blockchain and distributed systems.">
     <meta name="author" content="Aditya Maurya">
 
@@ -19,13 +19,13 @@
     <meta property="og:url" content="https://YOUR-DOMAIN.com/">
     <meta property="og:site_name" content="Aditya Maurya Portfolio">
 
-    <!-- TWITTER / X -->
+    <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Aditya Maurya | Developer Portfolio">
     <meta name="twitter:description" content="Computer Science student exploring development, blockchain and distributed systems.">
     <meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/social-preview.jpg">
 
-    <!-- CSS FILES -->
+    <!-- CSS -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -33,252 +33,256 @@
 
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 
 <body>
 
     <div id="preloader"></div>
 
-    <!-- HEADER -->
-    <header>
-        <nav>
-            <div class="container">
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
 
-                <a href="#hero">Aditya Maurya</a>
+            <a href="#hero" class="nav-logo">
+                Aditya<span>.</span>
+            </a>
 
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#tech-stack">Tech Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
 
-                <div class="cursor"></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tech-stack">Tech Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#exploring">Exploring</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
 
-            </div>
         </nav>
     </header>
 
-
     <main>
 
-<!-- HERO SECTION -->
-<section id="hero">
+        <!-- HERO -->
+        <section id="hero">
 
-
-    <div class="hero-background">
-        <div class="hero-glow"></div>
-        <div class="hero-grid"></div>
-        <div class="hero-orb"></div>
-        <div class="hero-parallax-bg" data-parallax="0.15"></div>
-    </div>
-
-    <div class="container">
-        <div class="hero-content" data-parallax="0.05">
-
-            <h1>NFT</h1>
-
-            <h2>Creative Developer &amp; Computer Science Student</h2>
-
-            <button type="button" class="explore-work">
-                Explore Work
-            </button>
-
-            <button type="button" class="contact-me">
-                Contact Me
-            </button>
-
-            <div class="scroll-indicator"></div>
-
-        </div>
-    </div>
-
-</section>
-
-
-<!-- ABOUT SECTION -->
-<section id="about">
-    <div class="container about-container">
-
-        <div class="about-heading">
-            <p class="section-label">GET TO KNOW ME</p>
-            <h2>More Than Just <span>Code.</span></h2>
-        </div>
-
-        <div class="about-grid">
-
-            <!-- LEFT SIDE -->
-            <div class="about-left">
-
-                <div class="about-image">
-                    <img src="./images/imageprofile.jpeg"
-                         alt="Aditya Maurya">
-                </div>
-
-                <div class="about-identity">
-                    <h3>Aditya Maurya</h3>
-                    <p>Computer Science Student · Developer</p>
-                </div>
-
-                <div class="about-education">
-                    <span class="about-number">01 / EDUCATION</span>
-                    <h3>B.Tech in Computer Science</h3>
-                    <p>Gautam Buddha University</p>
-                    <p>Greater Noida, India</p>
-                </div>
-
+            <div class="hero-background">
+                <div class="hero-glow"></div>
+                <div class="hero-grid"></div>
+                <div class="hero-orb"></div>
+                <div class="hero-parallax-bg" data-parallax="0.15"></div>
             </div>
 
-            <!-- RIGHT SIDE -->
-            <div class="about-right">
+            <div class="container">
+                <div class="hero-content" data-parallax="0.05">
 
-                <div class="about-intro">
+                    <h1>NFT</h1>
 
-                    <span class="about-number">02 / WHO I AM</span>
+                    <h2>Creative Developer &amp; Computer Science Student</h2>
 
-                    <h3>
-                        Curious mind.
-                        <span>Creative thinker.</span>
-                        Continuous learner.
-                    </h3>
+                    <button type="button" class="explore-work">
+                        Explore Work
+                    </button>
 
-                    <p>
-                        I'm Aditya, a Computer Science and Engineering
-                        student at Gautam Buddha University, Greater Noida.
+                    <button type="button" class="contact-me">
+                        Contact Me
+                    </button>
 
-                        I'm passionate about technology, software development,
-                        and understanding how things work behind the scenes.
-                        I enjoy exploring new technologies, experimenting with
-                        code, and turning ideas into practical projects.
+                    <div class="scroll-indicator"></div>
 
-                        My interests go beyond traditional web development.
-                        I'm particularly curious about distributed systems,
-                        blockchain technology, cybersecurity, and systems
-                        programming.
+                </div>
+            </div>
 
-                        Currently, I'm exploring Rust, JavaScript, TypeScript,
-                        and PostgreSQL while strengthening my foundations in
-                        computer science and software engineering.
+        </section>
 
-                        I believe in learning by building, staying curious,
-                        and continuously improving.
+        <!-- ABOUT -->
+        <section id="about">
+
+            <div class="container about-container">
+
+                <div class="about-heading">
+                    <p class="section-label">GET TO KNOW ME</p>
+                    <h2>More Than Just <span>Code.</span></h2>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-left">
+
+                        <div class="about-image">
+                            <img src="./images/imageprofile.jpeg" alt="Aditya Maurya">
+                        </div>
+
+                        <div class="about-identity">
+                            <h3>Aditya Maurya</h3>
+                            <p>Computer Science Student · Developer</p>
+                        </div>
+
+                        <div class="about-education">
+                            <span class="about-number">01 / EDUCATION</span>
+                            <h3>B.Tech in Computer Science</h3>
+                            <p>Gautam Buddha University</p>
+                            <p>Greater Noida, India</p>
+                        </div>
+
+                    </div>
+
+                    <div class="about-right">
+
+                        <div class="about-intro">
+
+                            <span class="about-number">02 / WHO I AM</span>
+
+                            <h3>
+                                Curious mind.
+                                <span>Creative thinker.</span>
+                                Continuous learner.
+                            </h3>
+
+                            <p>
+                                I'm Aditya, a Computer Science and Engineering
+                                student at Gautam Buddha University, Greater Noida.
+
+                                I'm passionate about technology, software development,
+                                and understanding how things work behind the scenes.
+                                I enjoy exploring new technologies, experimenting with
+                                code, and turning ideas into practical projects.
+
+                                My interests go beyond traditional web development.
+                                I'm particularly curious about distributed systems,
+                                blockchain technology, cybersecurity, and systems
+                                programming.
+
+                                Currently, I'm exploring Rust, JavaScript, TypeScript,
+                                and PostgreSQL while strengthening my foundations in
+                                computer science and software engineering.
+
+                                I believe in learning by building, staying curious,
+                                and continuously improving.
+                            </p>
+
+                        </div>
+
+                        <div class="about-interests">
+
+                            <span class="about-number">03 / BEYOND THE CODE</span>
+
+                            <div class="interest-grid">
+
+                                <div class="interest-card">
+                                    <span class="interest-icon">⛰</span>
+                                    <h4>Trekking</h4>
+                                    <p>
+                                        I love exploring nature, discovering new places,
+                                        and challenging myself through outdoor adventures.
+                                    </p>
+                                </div>
+
+                                <div class="interest-card">
+                                    <span class="interest-icon">♨</span>
+                                    <h4>Cooking</h4>
+                                    <p>
+                                        I enjoy experimenting with ingredients,
+                                        trying new recipes, and exploring different flavours.
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- CURRENTLY EXPLORING -->
+                        <div class="currently-exploring-box" id="exploring">
+
+                            <h3>04 / CURRENTLY EXPLORING</h3>
+
+                            <div class="exploring-tags">
+                                <span>Rust</span>
+                                <span>JavaScript</span>
+                                <span>TypeScript</span>
+                                <span>PostgreSQL</span>
+                                <span>Blockchain</span>
+                                <span>Cybersecurity</span>
+                                <span>Distributed Systems</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="tech-stack">
+
+            <div class="container">
+
+                <div class="tech-heading">
+                    <p class="section-label">TOOLS OF MY TRADE</p>
+                    <h2>Technologies I <span>Explore.</span></h2>
+                    <p class="tech-description">
+                        Tools and technologies I'm learning and using to build things.
                     </p>
-
                 </div>
 
-                <div class="about-interests">
+                <div class="tech-grid">
 
-                    <span class="about-number">03 / BEYOND THE CODE</span>
-
-                    <div class="interest-grid">
-
-                        <div class="interest-card">
-                            <span class="interest-icon">⛰</span>
-                            <h4>Trekking</h4>
-                            <p>
-                                I love exploring nature, discovering new places,
-                                and challenging myself through outdoor adventures.
-                            </p>
-                        </div>
-
-                        <div class="interest-card">
-                            <span class="interest-icon">♨</span>
-                            <h4>Cooking</h4>
-                            <p>
-                                I enjoy experimenting with ingredients,
-                                trying new recipes, and exploring different flavours.
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="about-focus">
-
-                    <span class="about-number">04 / CURRENTLY EXPLORING</span>
-
-                    <div class="focus-tags">
-                        <span>Rust</span>
-                        <span>JavaScript</span>
-                        <span>TypeScript</span>
-                        <span>PostgreSQL</span>
-                        <span>Blockchain</span>
-                        <span>Cybersecurity</span>
-                        <span>Distributed Systems</span>
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/rust/000000" alt="Rust">
+                        <h3>Rust</h3>
                     </div>
 
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
+                        <h3>JavaScript</h3>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript">
+                        <h3>TypeScript</h3>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL">
+                        <h3>PostgreSQL</h3>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
+                        <h3>HTML5</h3>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/css/663399" alt="CSS3">
+                        <h3>CSS3</h3>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/git/F05032" alt="Git">
+                        <h3>Git</h3>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="https://cdn.simpleicons.org/github/181717" alt="GitHub">
+                        <h3>GitHub</h3>
+                    </div>
+
                 </div>
-
             </div>
-        </div>
-    </div>
-</section>
+        </section>
 
-<!-- SKILLS SECTION -->
-
-
-<!-- TECH STACK SECTION -->
-<section id="tech-stack">
-    <div class="container">
-
-        <div class="tech-heading">
-            <p class="section-label">TOOLS OF MY TRADE</p>
-            <h2>Technologies I <span>Explore.</span></h2>
-            <p class="tech-description">
-                Tools and technologies I'm learning and using to build things.
-            </p>
-        </div>
-
-        <div class="tech-grid">
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/rust/ffffff" alt="Rust">
-                <h3>Rust</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
-                <h3>JavaScript</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript">
-                <h3>TypeScript</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL">
-                <h3>PostgreSQL</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
-                <h3>HTML5</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/css/663399" alt="CSS3">
-                <h3>CSS3</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/git/F05032" alt="Git">
-                <h3>Git</h3>
-            </div>
-
-            <div class="tech-card">
-                <img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub">
-                <h3>GitHub</h3>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS -->
         <section id="projects">
+
             <div class="container">
 
                 <h2>Projects</h2>
@@ -288,7 +292,6 @@
                     <img src="assets/images/project-01.jpg" alt="Project 1">
 
                     <h3>Project 1</h3>
-
                     <p>Description of Project 1</p>
 
                     <div class="tech-stack">
@@ -303,13 +306,11 @@
 
                 </div>
 
-
                 <div class="project-card">
 
                     <img src="assets/images/project-02.jpg" alt="Project 2">
 
                     <h3>Project 2</h3>
-
                     <p>Description of Project 2</p>
 
                     <div class="tech-stack">
@@ -324,13 +325,11 @@
 
                 </div>
 
-
                 <div class="project-card">
 
                     <img src="assets/images/project-03.jpg" alt="Project 3">
 
                     <h3>Project 3</h3>
-
                     <p>Description of Project 3</p>
 
                     <div class="tech-stack">
@@ -347,9 +346,9 @@
             </div>
         </section>
 
-
-        <!-- CONTACT SECTION -->
+        <!-- CONTACT -->
         <section id="contact">
+
             <div class="container">
 
                 <p class="contact-label">HAVE A PROJECT IN MIND?</p>
@@ -365,105 +364,79 @@
                     Let's connect and create something meaningful.
                 </p>
 
-                <!-- EMAIL -->
-               <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mauryaadi20@gmail.com"
-   target="_blank"
-   rel="noopener noreferrer">
-    mauryaadi20@gmail.com
-</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mauryaadi20@gmail.com"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    mauryaadi20@gmail.com
+                </a>
 
+                <!-- SOCIAL LINKS -->
+                <div class="contact-socials">
 
+                    <a href="https://github.com/nftadiii"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
 
-<!-- SOCIAL LINKS -->
-<div class="contact-socials">
+                    <a href="https://www.linkedin.com/in/aditya-maurya-12a2b0344/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
 
-    <!-- GITHUB -->
-    <a href="https://github.com/nftadiii"
-       target="_blank"
-       rel="noopener noreferrer">
-        GitHub ↗
-    </a>
+                    <a href="https://x.com/SHimadasol"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="X">
+                        <svg viewBox="0 0 24 24"
+                             width="17"
+                             height="17"
+                             fill="currentColor"
+                             aria-hidden="true">
+                            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.7L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/>
+                        </svg>
+                        X ↗
+                    </a>
 
-    <!-- LINKEDIN -->
-    <a href="https://www.linkedin.com/in/aditya-maurya-12a2b0344/"
-       target="_blank"
-       rel="noopener noreferrer">
-        LinkedIn ↗
-    </a>
-
-    <!-- X -->
-    <a href="https://x.com/SHimadasol"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="X">
-        <svg viewBox="0 0 24 24"
-             width="17"
-             height="17"
-             fill="currentColor"
-             aria-hidden="true">
-            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.7L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z"/>
-        </svg>
-        X ↗
-    </a>
-
-</div>
+                </div>
 
                 <!-- CONTACT FORM -->
                 <div class="contact-form">
 
                     <h3>Send me a message</h3>
 
-                    <form
-                        action="https://api.web3forms.com/submit"
-                        method="POST">
-                        <input type="checkbox" name="botcheck"
-       style="display:none;">
-                        <!-- WEB3FORMS ACCESS KEY -->
-                        <input
-                            type="hidden"
-                            name="access_key"
-                            value="86899c2b-2d5d-4349-bf5e-5d7f709bd745">
+                    <form action="https://api.web3forms.com/submit" method="POST">
 
+                        <input type="checkbox" name="botcheck" style="display:none;">
 
-                        <!-- EMAIL SUBJECT -->
-                        <input
-                            type="hidden"
-                            name="subject"
-                            value="New Message from Aditya's Portfolio">
+                        <input type="hidden"
+                               name="access_key"
+                               value="86899c2b-2d5d-4349-bf5e-5d7f709bd745">
 
+                        <input type="hidden"
+                               name="subject"
+                               value="New Message from Aditya's Portfolio">
 
-                        <!-- REDIRECT AFTER SUBMISSION -->
-                        <input
-                            type="hidden"
-                            name="redirect"
-                            value="https://web3forms.com/success">
+                        <input type="hidden"
+                               name="redirect"
+                               value="https://web3forms.com/success">
 
+                        <input type="text"
+                               name="name"
+                               placeholder="Your name"
+                               required>
 
-                        <!-- NAME -->
-                        <input
-                            type="text"
-                            name="name"
-                            placeholder="Your name"
-                            required>
+                        <input type="email"
+                               name="email"
+                               placeholder="Your email"
+                               required>
 
+                        <textarea name="message"
+                                  placeholder="Tell me about your idea..."
+                                  rows="5"
+                                  required></textarea>
 
-                        <!-- EMAIL -->
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="Your email"
-                            required>
-
-
-                        <!-- MESSAGE -->
-                        <textarea
-                            name="message"
-                            placeholder="Tell me about your idea..."
-                            rows="5"
-                            required></textarea>
-
-
-                        <!-- SUBMIT BUTTON -->
                         <button type="submit">
                             SEND MESSAGE ↗
                         </button>
@@ -483,106 +456,121 @@
 
     </main>
 
-<!-- JAVASCRIPT LIBRARIES -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@3.0.0/dist/lenis.min.js"></script>
+    <!-- FOOTER -->
+    <footer class="site-footer">
 
-<!-- CUSTOM JAVASCRIPT -->
-<script src="js/main.js"></script>
-<script src="js/animations.js"></script>
-<script src="js/cursor.js"></script>
-<script src="js/navigation.js"></script>
-<script src="js/parallax.js"></script>
-<script src="js/interactions.js"></script>
+        <div class="footer-container">
 
-<!-- CONTACT FORM COOLDOWN -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector(".contact-form form");
+            <div class="footer-top">
 
-    if (!form) return;
+                <div class="footer-brand">
+                    <h2>Aditya<span>.</span></h2>
+                    <p>Building things for the digital world.</p>
+                </div>
 
-    const button = form.querySelector('button[type="submit"]');
-    const originalText = button.textContent;
-    const storageKey = "portfolio_contact_last_submit";
-    const cooldown = 60 * 1000;
+                <div class="footer-links">
 
-    function updateButton() {
-        const lastSubmit = Number(localStorage.getItem(storageKey) || 0);
-        const remaining = cooldown - (Date.now() - lastSubmit);
+                    <a href="mailto:mauryaadi20@gmail.com">Email ↗</a>
 
-        if (remaining > 0) {
+                    <a href="https://github.com/nftadiii"
+                       target="_blank"
+                       rel="noopener noreferrer">GitHub ↗</a>
+
+                    <a href="https://www.linkedin.com/in/aditya-maurya-12a2b0344/"
+                       target="_blank"
+                       rel="noopener noreferrer">LinkedIn ↗</a>
+
+                    <a href="https://x.com/SHimadasol"
+                       target="_blank"
+                       rel="noopener noreferrer">X ↗</a>
+
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="footer-year"></span> Aditya Maurya.
+                    All rights reserved.
+                </p>
+
+                <button id="back-to-top" type="button">
+                    Back to top ↑
+                </button>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@3.0.0/dist/lenis.min.js"></script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/parallax.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/menu.js"></script>
+
+    <!-- CONTACT FORM COOLDOWN -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const form = document.querySelector(".contact-form form");
+
+        if (!form) return;
+
+        const button = form.querySelector('button[type="submit"]');
+        const originalText = button.textContent;
+        const storageKey = "portfolio_contact_last_submit";
+        const cooldown = 60 * 1000;
+
+        function updateButton() {
+            const lastSubmit = Number(localStorage.getItem(storageKey) || 0);
+            const remaining = cooldown - (Date.now() - lastSubmit);
+
+            if (remaining > 0) {
+                button.disabled = true;
+                button.textContent =
+                    `PLEASE WAIT ${Math.ceil(remaining / 1000)}s`;
+            } else {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+
+        form.addEventListener("submit", (event) => {
+
+            const lastSubmit =
+                Number(localStorage.getItem(storageKey) || 0);
+
+            if (Date.now() - lastSubmit < cooldown) {
+                event.preventDefault();
+                alert("Please wait before sending another message.");
+                updateButton();
+                return;
+            }
+
+            localStorage.setItem(storageKey, Date.now().toString());
             button.disabled = true;
-            button.textContent = `PLEASE WAIT ${Math.ceil(remaining / 1000)}s`;
-        } else {
-            button.disabled = false;
-            button.textContent = originalText;
-        }
-    }
 
-    form.addEventListener("submit", (event) => {
-        const lastSubmit = Number(localStorage.getItem(storageKey) || 0);
+        });
 
-        if (Date.now() - lastSubmit < cooldown) {
-            event.preventDefault();
-            alert("Please wait before sending another message.");
-            updateButton();
-            return;
-        }
+        updateButton();
+        setInterval(updateButton, 1000);
 
-        localStorage.setItem(storageKey, Date.now().toString());
-        button.disabled = true;
     });
+    </script>
 
-    updateButton();
-    setInterval(updateButton, 1000);
-});
-</script>
+    <!-- FOOTER YEAR -->
+    <script>
+        document.getElementById("footer-year").textContent =
+            new Date().getFullYear();
+    </script>
 
-<footer class="site-footer">
-    <div class="footer-container">
-
-        <div class="footer-top">
-
-            <div class="footer-brand">
-                <h2>Aditya<span>.</span></h2>
-                <p>Building things for the digital world.</p>
-            </div>
-
-            <div class="footer-links">
-
-                <a href="mailto:mauryaadi20@gmail.com">Email ↗</a>
-
-                <a href="https://github.com/nftadiii"
-                   target="_blank"
-                   rel="noopener noreferrer">GitHub ↗</a>
-
-                <a href="https://www.linkedin.com/in/aditya-maurya-12a2b0344/"
-                   target="_blank"
-                   rel="noopener noreferrer">LinkedIn ↗</a>
-
-                <a href="https://x.com/SHimadasol"
-                   target="_blank"
-                   rel="noopener noreferrer">X ↗</a>
-
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-
-            <p>
-                © <span id="footer-year"></span> Aditya Maurya.
-                All rights reserved.
-            </p>
-
-            <button id="back-to-top" type="button">
-                Back to top ↑
-            </button>
-
-        </div>
-
-    </div>
-</footer>
 </body>
 </html>
