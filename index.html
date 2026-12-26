@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,7 +10,6 @@
     <meta name="description" content="Aditya Maurya — Computer Science student and aspiring developer exploring Rust, JavaScript, TypeScript, blockchain and distributed systems.">
     <meta name="author" content="Aditya Maurya">
 
-    <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Aditya Maurya | Developer Portfolio">
     <meta property="og:description" content="Explore my projects, technologies and journey as a Computer Science student and developer.">
@@ -19,19 +17,16 @@
     <meta property="og:url" content="https://YOUR-DOMAIN.com/">
     <meta property="og:site_name" content="Aditya Maurya Portfolio">
 
-    <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Aditya Maurya | Developer Portfolio">
     <meta name="twitter:description" content="Computer Science student exploring development, blockchain and distributed systems.">
     <meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/social-preview.jpg">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/animations.css">
 
-    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,38 +36,44 @@
 
     <div id="preloader"></div>
 
-    <!-- NAVIGATION -->
     <header class="site-header">
-        <nav class="navbar">
+        <nav class="nav-container">
 
-            <a href="#hero" class="nav-logo">
+            <a href="#hero" class="logo">
                 Aditya<span>.</span>
             </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tech-stack">Technologies</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#exploring">Exploring</a></li>
+                <li>
+                    <a href="#contact" class="nav-contact">
+                        Contact Me
+                    </a>
+                </li>
+            </ul>
 
             <button
                 class="menu-toggle"
                 id="menuToggle"
                 type="button"
                 aria-label="Open navigation menu"
-                aria-expanded="false">
-                ☰
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#tech-stack">Tech Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#exploring">Exploring</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
 
         </nav>
     </header>
 
     <main>
 
-        <!-- HERO -->
         <section id="hero">
 
             <div class="hero-background">
@@ -104,7 +105,6 @@
 
         </section>
 
-        <!-- ABOUT -->
         <section id="about">
 
             <div class="container about-container">
@@ -199,7 +199,6 @@
                             </div>
                         </div>
 
-                        <!-- CURRENTLY EXPLORING -->
                         <div class="currently-exploring-box" id="exploring">
 
                             <h3>04 / CURRENTLY EXPLORING</h3>
@@ -221,7 +220,6 @@
             </div>
         </section>
 
-        <!-- TECH STACK -->
         <section id="tech-stack">
 
             <div class="container">
@@ -280,7 +278,6 @@
             </div>
         </section>
 
-        <!-- PROJECTS -->
         <section id="projects">
 
             <div class="container">
@@ -346,7 +343,6 @@
             </div>
         </section>
 
-        <!-- CONTACT -->
         <section id="contact">
 
             <div class="container">
@@ -364,13 +360,12 @@
                     Let's connect and create something meaningful.
                 </p>
 
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mauryaadi20@gmail.com"
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mauryaadi20@gmail.com"
                    target="_blank"
                    rel="noopener noreferrer">
                     mauryaadi20@gmail.com
                 </a>
 
-                <!-- SOCIAL LINKS -->
                 <div class="contact-socials">
 
                     <a href="https://github.com/nftadiii"
@@ -401,7 +396,6 @@
 
                 </div>
 
-                <!-- CONTACT FORM -->
                 <div class="contact-form">
 
                     <h3>Send me a message</h3>
@@ -456,7 +450,6 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="site-footer">
 
         <div class="footer-container">
@@ -503,20 +496,88 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LIBRARIES -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@3.0.0/dist/lenis.min.js"></script>
 
-    <!-- CUSTOM JAVASCRIPT -->
     <script src="js/main.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/cursor.js"></script>
     <script src="js/parallax.js"></script>
     <script src="js/interactions.js"></script>
-    <script src="js/menu.js"></script>
 
-    <!-- CONTACT FORM COOLDOWN -->
+    <script>
+    (function () {
+        "use strict";
+
+        function initMenu() {
+            var toggle = document.getElementById("menuToggle");
+            var menu = document.getElementById("navLinks");
+
+            if (!toggle || !menu) {
+                console.error("Menu elements missing");
+                return;
+            }
+
+            var newToggle = toggle.cloneNode(true);
+            toggle.parentNode.replaceChild(newToggle, toggle);
+            toggle = newToggle;
+
+            function closeMenu() {
+                menu.classList.remove("active");
+                toggle.classList.remove("active");
+                toggle.setAttribute("aria-expanded", "false");
+                toggle.setAttribute("aria-label", "Open navigation menu");
+            }
+
+            function openMenu() {
+                menu.classList.add("active");
+                toggle.classList.add("active");
+                toggle.setAttribute("aria-expanded", "true");
+                toggle.setAttribute("aria-label", "Close navigation menu");
+            }
+
+            toggle.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (menu.classList.contains("active")) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            menu.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    closeMenu();
+                });
+            });
+
+            document.addEventListener("click", function (event) {
+                if (
+                    !menu.contains(event.target) &&
+                    !toggle.contains(event.target)
+                ) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeMenu();
+                }
+            });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initMenu);
+        } else {
+            initMenu();
+        }
+    })();
+    </script>
+
     <script>
     document.addEventListener("DOMContentLoaded", () => {
 
@@ -566,7 +627,6 @@
     });
     </script>
 
-    <!-- FOOTER YEAR -->
     <script>
         document.getElementById("footer-year").textContent =
             new Date().getFullYear();

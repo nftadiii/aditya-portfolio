@@ -1,38 +1,61 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const toggle = document.getElementById("menuToggle");
-    const links = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-    if (!toggle || !links) return;
+    if (!menuToggle || !navLinks) {
+        console.error("Menu elements not found.");
+        return;
+    }
 
-    toggle.addEventListener("click", () => {
+    function closeMenu() {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
 
-        const opened = links.classList.toggle("active");
+    function openMenu() {
+        navLinks.classList.add("active");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close navigation menu");
+    }
 
-        toggle.textContent = opened ? "×" : "☰";
+    menuToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
 
-        toggle.setAttribute("aria-expanded", opened);
+        const isOpen = navLinks.classList.contains("active");
 
-        toggle.setAttribute(
-            "aria-label",
-            opened ? "Close navigation menu" : "Open navigation menu"
-        );
-
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     });
 
-    links.querySelectorAll("a").forEach(link => {
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+    });
 
-        link.addEventListener("click", () => {
+    document.addEventListener("click", (event) => {
+        if (
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
 
-            links.classList.remove("active");
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
 
-            toggle.textContent = "☰";
-
-            toggle.setAttribute("aria-expanded", "false");
-
-        });
-
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) {
+            closeMenu();
+        }
     });
 
 });
