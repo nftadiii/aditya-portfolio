@@ -196,3 +196,46 @@
         transform: none !important;
     }
 }
+
+/* =================================
+   MOBILE CONTACT FORM FIX
+================================= */
+
+@media (max-width: 600px) {
+
+    #contact form {
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    #contact form input:not([type="hidden"]):not([type="checkbox"]),
+    #contact form textarea {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 16px;
+        box-sizing: border-box;
+        border-radius: 8px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    #contact form textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    #contact form button {
+        width: 100%;
+        min-height: 52px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+}
