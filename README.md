@@ -1,3 +1,4 @@
+# aditya-portfolio
 # Aditya Maurya — Developer Portfolio
 
 A personal developer portfolio showcasing my projects, technical interests, skills, and journey as a Computer Science student.
