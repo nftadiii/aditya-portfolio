@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* ===== 1. MOBILE / DESKTOP MENU TOGGLE ===== */
+    /* ===== 1. MENU TOGGLE ===== */
     const toggle = document.getElementById("menuToggle");
     const menu = document.getElementById("navLinks");
 
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* ===== 2. EXPLORE WORK BUTTON ===== */
+    /* ===== 2. EXPLORE WORK ===== */
     const exploreBtn = document.querySelector(".explore-work");
     const projectsSection = document.querySelector("#projects");
 
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setInterval(updateButton, 1000);
     }
 
-    /* ===== 6. SCROLL REVEAL (headings + cards) ===== */
+    /* ===== 6. SCROLL REVEAL ===== */
     const revealTargets = document.querySelectorAll(
         ".section-head, .about-left, .about-intro, .about-interests, " +
         ".tech-card, .project-card, .contact-form, .interest-card"
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         revealTargets.forEach((el) => el.classList.add("in-view"));
     }
 
-    /* ===== 7. SCROLL-LETTER REVEAL FOR ABOUT PARAGRAPH ===== */
+    /* ===== 7. SCROLL-LETTER REVEAL ===== */
     const paragraph = document.querySelector(".reveal-text");
 
     if (
@@ -164,8 +164,6 @@ document.addEventListener("DOMContentLoaded", () => {
         function updateWords() {
             const rect = paragraph.getBoundingClientRect();
             const vh = window.innerHeight;
-
-            // progress: 0 when paragraph enters bottom, 1 when it reaches middle
             const start = vh * 0.9;
             const end = vh * 0.35;
             const progress = Math.min(
@@ -203,10 +201,11 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         window.addEventListener("resize", updateWords);
+        window.addEventListener("load", updateWords);
         updateWords();
     }
 
-    /* ===== 8. HERO TITLE WORD ENTRANCE ===== */
+    /* ===== 8. HERO WORD ENTRANCE ===== */
     const heroWords = document.querySelectorAll(".hero-title .word");
 
     if (heroWords.length) {
@@ -225,66 +224,65 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /* ===== 9. CUSTOM CURSOR ===== */
+    (function initCursor() {
+        if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+            return;
+        }
+
+        const dot = document.createElement("div");
+        dot.className = "cursor-dot";
+
+        const ring = document.createElement("div");
+        ring.className = "cursor-ring";
+
+        document.body.appendChild(dot);
+        document.body.appendChild(ring);
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+
+        let dotX = mouseX;
+        let dotY = mouseY;
+
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            dotX += (mouseX - dotX) * 0.85;
+            dotY += (mouseY - dotY) * 0.85;
+
+            ringX += (mouseX - ringX) * 0.16;
+            ringY += (mouseY - ringY) * 0.16;
+
+            dot.style.transform =
+                `translate3d(${dotX - 3.5}px, ${dotY - 3.5}px, 0)`;
+            ring.style.transform =
+                `translate3d(${ringX - 19}px, ${ringY - 19}px, 0)`;
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        const interactive = document.querySelectorAll(
+            "a, button, input, textarea, .project-card, .tech-card, .interest-card"
+        );
+
+        interactive.forEach((el) => {
+            el.addEventListener("mouseenter", () => {
+                ring.classList.add("hover");
+            });
+
+            el.addEventListener("mouseleave", () => {
+                ring.classList.remove("hover");
+            });
+        });
+    })();
+
 });
-/* ===== 9. CUSTOM CURSOR ===== */
-(function initCursor() {
-    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-        return;
-    }
-
-    const dot = document.createElement("div");
-    dot.className = "cursor-dot";
-
-    const ring = document.createElement("div");
-    ring.className = "cursor-ring";
-
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-
-    let dotX = mouseX;
-    let dotY = mouseY;
-
-    let ringX = mouseX;
-    let ringY = mouseY;
-
-    document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    });
-
-    function animate() {
-        // Dot follows almost instantly
-        dotX += (mouseX - dotX) * 0.85;
-        dotY += (mouseY - dotY) * 0.85;
-
-        // Ring trails more smoothly
-        ringX += (mouseX - ringX) * 0.16;
-        ringY += (mouseY - ringY) * 0.16;
-
-        dot.style.transform =
-            `translate3d(${dotX - 3.5}px, ${dotY - 3.5}px, 0)`;
-        ring.style.transform =
-            `translate3d(${ringX - 19}px, ${ringY - 19}px, 0)`;
-
-        requestAnimationFrame(animate);
-    }
-
-    animate();
-
-    const interactive = document.querySelectorAll(
-        "a, button, input, textarea, .project-card, .tech-card, .interest-card"
-    );
-
-    interactive.forEach((el) => {
-        el.addEventListener("mouseenter", () => {
-            ring.classList.add("hover");
-        });
-
-        el.addEventListener("mouseleave", () => {
-            ring.classList.remove("hover");
-        });
-    });
-})();
