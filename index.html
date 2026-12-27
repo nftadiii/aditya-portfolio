@@ -49,11 +49,6 @@
                 <li><a href="#tech-stack">Technologies</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#exploring">Exploring</a></li>
-                <li>
-                    <a href="#contact" class="nav-contact">
-                        Contact Me
-                    </a>
-                </li>
             </ul>
 
             <button
@@ -92,10 +87,6 @@
 
                     <button type="button" class="explore-work">
                         Explore Work
-                    </button>
-
-                    <button type="button" class="contact-me">
-                        Contact Me
                     </button>
 
                     <div class="scroll-indicator"></div>
@@ -632,5 +623,20 @@
             new Date().getFullYear();
     </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const exploreBtn = document.querySelector(".explore-work");
+    const projectsSection = document.querySelector("#projects");
+
+    if (exploreBtn && projectsSection) {
+        exploreBtn.addEventListener("click", () => {
+            projectsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    }
+});
+</script>
 </body>
 </html>
