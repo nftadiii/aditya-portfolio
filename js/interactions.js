@@ -92,18 +92,18 @@ if (menuToggle && navLinks) {
     }
 
 
-    // 6. Project card click interaction
-    projectCards.forEach((card) => {
-        card.addEventListener("click", (event) => {
-            if (event.target.closest("a, button")) return;
+   projectCards.forEach((card) => {
+    card.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
 
-            const link = card.querySelector("a");
+        const link = card.querySelector("a");
+        const href = link?.getAttribute("href");
 
-            if (link) {
-                window.open(link.href, "_blank", "noopener,noreferrer");
-            }
-        });
+        if (href && href !== "#" && !href.startsWith("javascript:")) {
+            window.open(link.href, "_blank", "noopener,noreferrer");
+        }
     });
+});
 
 
     // 7. Scroll to top button
