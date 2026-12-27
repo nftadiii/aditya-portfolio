@@ -1,10 +1,20 @@
 :root {
-    --background-color: #ffffff;
-    --primary-color: #171717;
-    --secondary-color: #f5f7f5;
+    /* Colour theory palette:
+       Primary: forest green (#16834a)
+       Secondary: warm off-white (#f7f5ef)
+       Accent: soft amber (#c98a2e) — complementary to green
+       Text: deep charcoal (#1c1f1d)
+       Muted: sage grey (#6b746e)
+    */
+    --background-color: #f7f5ef;
+    --surface-color: #ffffff;
+    --primary-color: #1c1f1d;
+    --secondary-color: #f0ede4;
     --accent-color: #16834a;
-    --muted-color: #666666;
-    --border-color: #e5e7eb;
+    --accent-soft: #e6f2ea;
+    --amber-accent: #c98a2e;
+    --muted-color: #6b746e;
+    --border-color: #e3e0d6;
     --font-family: 'Inter', sans-serif;
     --padding: 25px;
 }
@@ -24,7 +34,12 @@ html {
 
 body {
     font-family: var(--font-family);
-    background: var(--background-color);
+    background-color: var(--background-color);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(22, 131, 74, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(201, 138, 46, 0.05), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(22, 131, 74, 0.04), transparent 50%);
+    background-attachment: fixed;
     color: var(--primary-color);
     overflow-x: hidden;
     line-height: 1.6;
@@ -49,7 +64,7 @@ textarea {
 }
 
 ::selection {
-    background: #16834a;
+    background: var(--accent-color);
     color: #ffffff;
 }
 
@@ -61,9 +76,10 @@ textarea {
     left: 0;
     width: 100%;
     z-index: 9999;
-    background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    background: rgba(247, 245, 239, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 16px rgba(28, 31, 29, 0.05);
 }
 
 .nav-container {
@@ -79,7 +95,7 @@ textarea {
 }
 
 .logo {
-    color: #111111;
+    color: var(--primary-color);
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -1px;
@@ -88,11 +104,9 @@ textarea {
 }
 
 .logo span {
-    color: #16834a;
+    color: var(--accent-color);
 }
 
-/* Navigation links: hidden by default on ALL screens,
-   shown only when .active is toggled */
 .nav-links {
     display: none;
     position: absolute;
@@ -106,10 +120,10 @@ textarea {
     padding: 15px;
     margin: 0;
     list-style: none;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 15px 40px rgba(28, 31, 29, 0.12);
     z-index: 10000;
 }
 
@@ -124,7 +138,7 @@ textarea {
 .nav-links a {
     display: block;
     padding: 12px 14px;
-    color: #171717;
+    color: var(--primary-color);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
@@ -133,23 +147,10 @@ textarea {
 }
 
 .nav-links a:hover {
-    background: #f0fdf4;
-    color: #16834a;
+    background: var(--accent-soft);
+    color: var(--accent-color);
 }
 
-.nav-links .nav-contact {
-    background: #16834a;
-    color: #ffffff;
-    text-align: center;
-    margin-top: 5px;
-}
-
-.nav-links .nav-contact:hover {
-    background: #116b3b;
-    color: #ffffff;
-}
-
-/* Hamburger button: always visible */
 .menu-toggle {
     display: flex;
     flex-direction: column;
@@ -160,8 +161,8 @@ textarea {
     height: 44px;
     padding: 9px;
     margin-left: auto;
-    background: #ffffff;
-    border: 1px solid #dddddd;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     cursor: pointer;
     flex-shrink: 0;
@@ -172,7 +173,7 @@ textarea {
     display: block;
     width: 23px;
     height: 3px;
-    background: #171717;
+    background: var(--primary-color);
     border-radius: 3px;
     transition: 0.3s ease;
 }
@@ -200,13 +201,15 @@ textarea {
     position: relative;
     text-align: center;
     padding: 130px 20px 80px;
-    background: #ffffff;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(22, 131, 74, 0.08), transparent 60%),
+        var(--background-color);
     isolation: isolate;
     overflow: hidden;
 }
 
 #hero h1 {
-    color: #16834a;
+    color: var(--accent-color);
     font-size: clamp(3.5rem, 10vw, 9rem);
     font-weight: 800;
     line-height: 1;
@@ -215,11 +218,11 @@ textarea {
 }
 
 #hero h1 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 #hero h2 {
-    color: #333333;
+    color: var(--muted-color);
     font-size: clamp(1.2rem, 3vw, 2rem);
     font-weight: 400;
     margin-bottom: 20px;
@@ -227,7 +230,7 @@ textarea {
 
 #hero p {
     max-width: 650px;
-    color: #333333;
+    color: var(--muted-color);
     font-size: 16px;
     line-height: 1.9;
     margin: auto;
@@ -247,7 +250,7 @@ textarea {
     left: 50%;
     width: 20px;
     height: 20px;
-    border: 1px solid #16834a;
+    border: 1px solid var(--accent-color);
     border-radius: 50%;
     transform: translateX(-50%);
     animation: scrollPulse 1.5s infinite ease-in-out;
@@ -267,14 +270,13 @@ textarea {
 
 /* 5. BUTTONS */
 
-.explore-work,
-.contact-me {
+.explore-work {
     display: inline-block;
     margin: 25px 10px 0;
     padding: 14px 30px;
-    border: 1px solid #16834a;
+    border: 1px solid var(--accent-color);
     border-radius: 3px;
-    background: #16834a;
+    background: var(--accent-color);
     color: #ffffff;
     font-size: 14px;
     font-weight: 600;
@@ -282,21 +284,11 @@ textarea {
     transition: all 0.3s ease;
 }
 
-.contact-me {
-    background: transparent;
-    color: #16834a;
-}
-
 .explore-work:hover {
     background: #116b3b;
     border-color: #116b3b;
     transform: translateY(-4px);
-}
-
-.contact-me:hover {
-    background: #16834a;
-    color: #ffffff;
-    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(22, 131, 74, 0.25);
 }
 
 /* 6. COMMON SECTIONS */
@@ -317,15 +309,15 @@ textarea {
     letter-spacing: -2px;
     margin-bottom: 35px;
     line-height: 1.1;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 /* 7. ABOUT SECTION */
 
 #about {
     padding: 130px 0;
-    background: #ffffff;
-    color: #171717;
+    background: var(--background-color);
+    color: var(--primary-color);
 }
 
 #about .about-container {
@@ -340,7 +332,7 @@ textarea {
 }
 
 #about .about-heading .section-label {
-    color: #888888;
+    color: var(--muted-color);
     font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 18px;
@@ -350,11 +342,11 @@ textarea {
     font-size: clamp(38px, 6vw, 70px);
     font-weight: 500;
     letter-spacing: -3px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #about .about-heading h2 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 #about .about-grid {
@@ -386,7 +378,7 @@ textarea {
     height: 390px;
     overflow: hidden;
     border-radius: 5px;
-    background: #f5f7f5;
+    background: var(--secondary-color);
 }
 
 #about .about-image img {
@@ -410,18 +402,18 @@ textarea {
 #about .about-identity h3 {
     font-size: 23px;
     font-weight: 500;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #about .about-identity p,
 #about .about-education p {
-    color: #333333;
+    color: var(--muted-color);
     font-size: 13px;
     margin-top: 7px;
 }
 
 #about .about-education {
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--border-color);
     padding-top: 25px;
 }
 
@@ -429,15 +421,16 @@ textarea {
     font-size: 17px;
     font-weight: 500;
     margin-top: 15px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #about .about-number {
     display: block;
-    color: #888888;
+    color: var(--amber-accent);
     font-size: 10px;
     letter-spacing: 2px;
     margin-bottom: 22px;
+    font-weight: 600;
 }
 
 #about .about-intro h3 {
@@ -446,17 +439,17 @@ textarea {
     font-weight: 500;
     letter-spacing: -1.5px;
     margin-bottom: 25px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #about .about-intro h3 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 #about .about-intro p {
     max-width: none;
     width: 100%;
-    color: #333333;
+    color: var(--primary-color);
     font-size: 14px;
     line-height: 2;
     white-space: normal;
@@ -481,16 +474,16 @@ textarea {
 #about .interest-card {
     min-width: 0;
     padding: 25px;
-    background: #f8faf9;
-    border: 1px solid #e5ebe7;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 5px;
     transition: 0.35s ease;
 }
 
 #about .interest-card:hover {
-    background: #ffffff;
-    border-color: #16834a;
+    border-color: var(--accent-color);
     transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(22, 131, 74, 0.08);
 }
 
 #about .interest-icon {
@@ -503,11 +496,11 @@ textarea {
     font-size: 18px;
     font-weight: 500;
     margin-bottom: 12px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #about .interest-card p {
-    color: #333333;
+    color: var(--muted-color);
     font-size: 12px;
     line-height: 1.8;
 }
@@ -516,8 +509,8 @@ textarea {
     width: 100%;
     padding: 24px;
     margin-top: 25px;
-    background: #ffffff;
-    border: 1px solid #e5ebe7;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     box-sizing: border-box;
 }
@@ -525,7 +518,7 @@ textarea {
 #about .currently-exploring-box h3 {
     font-size: 18px;
     margin-bottom: 18px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #about .exploring-tags {
@@ -535,12 +528,19 @@ textarea {
 }
 
 #about .exploring-tags span {
-    background: #f3f7f4;
-    color: #171717;
-    border: 1px solid #dce8df;
+    background: var(--accent-soft);
+    color: var(--primary-color);
+    border: 1px solid #cfe3d6;
     padding: 9px 14px;
     border-radius: 6px;
     font-size: 14px;
+    transition: 0.3s ease;
+}
+
+#about .exploring-tags span:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
 }
 
 /* 8. SKILLS SECTION */
@@ -548,7 +548,7 @@ textarea {
 #skills {
     position: relative;
     padding: 140px 0;
-    background: #ffffff;
+    background: var(--secondary-color);
     overflow: hidden;
 }
 
@@ -564,7 +564,7 @@ textarea {
 .section-label {
     font-size: 12px;
     letter-spacing: 4px;
-    color: #888888;
+    color: var(--muted-color);
     margin-bottom: 20px;
 }
 
@@ -572,16 +572,16 @@ textarea {
     font-size: clamp(40px, 6vw, 76px);
     font-weight: 700;
     letter-spacing: -3px;
-    color: #16834a;
+    color: var(--accent-color);
     margin-bottom: 20px;
 }
 
 .skills-heading h2 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 .skills-description {
-    color: #333333;
+    color: var(--muted-color);
     font-size: 16px;
     max-width: 500px;
     line-height: 1.8;
@@ -597,17 +597,17 @@ textarea {
     position: relative;
     padding: 35px 28px;
     min-height: 190px;
-    background: #f8faf9;
-    border: 1px solid #e5ebe7;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
-    transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .skill-card:hover {
     transform: translateY(-7px);
-    border-color: #16834a;
-    background: #ffffff;
+    border-color: var(--accent-color);
+    box-shadow: 0 14px 32px rgba(22, 131, 74, 0.1);
 }
 
 .skill-top {
@@ -619,27 +619,28 @@ textarea {
 
 .skill-number {
     font-size: 12px;
-    color: #888888;
+    color: var(--muted-color);
     letter-spacing: 1px;
 }
 
 .skill-category {
     font-size: 9px;
     letter-spacing: 2px;
-    color: #888888;
+    color: var(--amber-accent);
+    font-weight: 600;
 }
 
 .skill-card h3 {
     font-size: 25px;
     font-weight: 600;
-    color: #16834a;
+    color: var(--accent-color);
     margin-bottom: 10px;
     letter-spacing: -0.8px;
 }
 
 .skill-card p {
     font-size: 12px;
-    color: #333333;
+    color: var(--muted-color);
     letter-spacing: 0.5px;
 }
 
@@ -649,7 +650,7 @@ textarea {
     left: 0;
     width: 0%;
     height: 2px;
-    background: #16834a;
+    background: var(--accent-color);
     transition: width 0.5s ease;
 }
 
@@ -661,8 +662,8 @@ textarea {
 
 #tech-stack {
     padding: 120px 0;
-    background: #ffffff;
-    color: #171717;
+    background: var(--background-color);
+    color: var(--primary-color);
 }
 
 .tech-heading {
@@ -670,7 +671,7 @@ textarea {
 }
 
 .tech-heading .section-label {
-    color: #888888;
+    color: var(--muted-color);
     font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 18px;
@@ -680,15 +681,15 @@ textarea {
     font-size: clamp(38px, 6vw, 65px);
     font-weight: 500;
     letter-spacing: -3px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 .tech-heading h2 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 .tech-description {
-    color: #333333;
+    color: var(--muted-color);
     font-size: 14px;
     margin-top: 15px;
 }
@@ -701,21 +702,21 @@ textarea {
 
 .tech-card {
     min-height: 170px;
-    background: #f8faf9;
-    border: 1px solid #e5ebe7;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 5px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 18px;
-    transition: transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .tech-card:hover {
     transform: translateY(-7px);
-    background: #ffffff;
-    border-color: #16834a;
+    border-color: var(--accent-color);
+    box-shadow: 0 12px 28px rgba(22, 131, 74, 0.08);
 }
 
 .tech-card img {
@@ -732,19 +733,19 @@ textarea {
 .tech-card h3 {
     font-size: 14px;
     font-weight: 400;
-    color: #16834a;
+    color: var(--accent-color);
     letter-spacing: 0.5px;
 }
 
 /* 10. PROJECTS SECTION */
 
 #projects {
-    background: #ffffff;
+    background: var(--secondary-color);
 }
 
 #projects h2 {
     text-align: center;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 .project-card {
@@ -753,15 +754,16 @@ textarea {
     width: min(100%, 350px);
     padding: 20px;
     margin: 12px;
-    border: 1px solid #e5ebe7;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
-    background: #ffffff;
+    background: var(--surface-color);
     transition: all 0.4s ease;
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    border-color: #16834a;
+    border-color: var(--accent-color);
+    box-shadow: 0 16px 36px rgba(22, 131, 74, 0.12);
 }
 
 .project-card img {
@@ -778,13 +780,13 @@ textarea {
 }
 
 .project-card h3 {
-    color: #16834a;
+    color: var(--accent-color);
     font-size: 1.4rem;
     margin-bottom: 15px;
 }
 
 .project-card p {
-    color: #333333;
+    color: var(--muted-color);
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 20px;
@@ -799,15 +801,15 @@ textarea {
 }
 
 .tech-stack span {
-    background: #f3f7f4;
-    color: #171717;
+    background: var(--accent-soft);
+    color: var(--primary-color);
     padding: 7px 12px;
     border-radius: 3px;
     font-size: 12px;
 }
 
 .tech-stack span:hover {
-    background: #16834a;
+    background: var(--accent-color);
     color: #ffffff;
 }
 
@@ -815,20 +817,20 @@ textarea {
     display: inline-block;
     padding: 10px 18px;
     margin: 5px 5px 5px 0;
-    border: 1px solid #16834a;
+    border: 1px solid var(--accent-color);
     border-radius: 3px;
     font-size: 13px;
     transition: all 0.3s ease;
 }
 
 .project-card .github-link {
-    background: #16834a;
+    background: var(--accent-color);
     color: #ffffff;
 }
 
 .project-card .demo-link {
     background: transparent;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 .project-card .github-link:hover {
@@ -836,7 +838,7 @@ textarea {
 }
 
 .project-card .demo-link:hover {
-    background: #16834a;
+    background: var(--accent-color);
     color: #ffffff;
 }
 
@@ -844,15 +846,15 @@ textarea {
 
 #contact {
     padding: 130px 20px;
-    background: #ffffff;
-    color: #171717;
+    background: var(--background-color);
+    color: var(--primary-color);
     text-align: center;
 }
 
 .contact-label {
     font-size: 12px;
     letter-spacing: 4px;
-    color: #888888;
+    color: var(--muted-color);
     margin-bottom: 30px;
 }
 
@@ -861,17 +863,17 @@ textarea {
     line-height: 1;
     letter-spacing: -5px;
     font-weight: 800;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 #contact h2 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 .contact-description {
     max-width: 550px;
     margin: 30px auto;
-    color: #333333;
+    color: var(--muted-color);
     line-height: 1.8;
 }
 
@@ -879,8 +881,8 @@ textarea {
     display: inline-block;
     margin: 20px 0;
     padding-bottom: 8px;
-    border-bottom: 1px solid #16834a;
-    color: #16834a;
+    border-bottom: 1px solid var(--accent-color);
+    color: var(--accent-color);
     font-size: clamp(16px, 3vw, 24px);
 }
 
@@ -892,27 +894,29 @@ textarea {
 }
 
 .contact-socials a {
-    color: #16834a;
+    color: var(--accent-color);
     transition: color 0.3s;
 }
 
 .contact-socials a:hover {
-    color: #116b3b;
+    color: var(--amber-accent);
 }
 
 .contact-form {
     max-width: 600px;
     margin: 0 auto;
     padding: 35px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
     text-align: left;
+    box-shadow: 0 10px 30px rgba(28, 31, 29, 0.05);
 }
 
 .contact-form h3 {
     font-size: 25px;
     margin-bottom: 25px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 .contact-form input,
@@ -920,30 +924,32 @@ textarea {
     width: 100%;
     padding: 16px;
     margin-bottom: 15px;
-    border: 1px solid #e5e7eb;
-    background: #fafafa;
-    color: #111111;
+    border: 1px solid var(--border-color);
+    background: var(--background-color);
+    color: var(--primary-color);
     outline: none;
     resize: vertical;
+    border-radius: 6px;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    border-color: #16834a;
+    border-color: var(--accent-color);
 }
 
 .contact-form button {
     padding: 15px 25px;
-    background: #16834a;
+    background: var(--accent-color);
     color: #ffffff;
-    border: 1px solid #16834a;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .contact-form button:hover {
-    background: #ffffff;
-    color: #16834a;
+    background: transparent;
+    color: var(--accent-color);
 }
 
 .privacy-notice {
@@ -968,7 +974,7 @@ textarea {
     left: 0;
     width: 8px;
     height: 8px;
-    background: #16834a;
+    background: var(--accent-color);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99999;
@@ -998,10 +1004,10 @@ textarea {
 /* 13. FOOTER */
 
 .site-footer {
-    background: #ffffff;
-    color: #333333;
+    background: var(--secondary-color);
+    color: var(--primary-color);
     padding: 65px 0 25px;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--border-color);
 }
 
 .footer-container {
@@ -1021,16 +1027,16 @@ textarea {
 .footer-brand h2 {
     font-size: 32px;
     letter-spacing: -2px;
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 .footer-brand h2 span {
-    color: #333333;
+    color: var(--primary-color);
 }
 
 .footer-brand p,
 .footer-bottom p {
-    color: #555555;
+    color: var(--muted-color);
     font-size: 13px;
     margin-top: 10px;
 }
@@ -1043,7 +1049,7 @@ textarea {
 
 .footer-links a,
 #back-to-top {
-    color: #555555;
+    color: var(--muted-color);
     text-decoration: none;
     font-size: 13px;
     transition: color 0.3s;
@@ -1051,11 +1057,11 @@ textarea {
 
 .footer-links a:hover,
 #back-to-top:hover {
-    color: #16834a;
+    color: var(--accent-color);
 }
 
 .footer-bottom {
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--border-color);
     margin-top: 45px;
     padding-top: 22px;
 }
@@ -1090,4 +1096,38 @@ textarea {
     body * {
         cursor: auto !important;
     }
+}
+
+html,
+body,
+main,
+section,
+.site-wrapper {
+    background-color: #f7f5ef !important;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(22, 131, 74, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(201, 138, 46, 0.05), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(22, 131, 74, 0.04), transparent 50%) !important;
+    background-attachment: fixed !important;
+    color: #1c1f1d !important;
+}
+
+#skills,
+#projects,
+.site-footer {
+    background-color: #f0ede4 !important;
+}
+
+#hero {
+    background-color: #f7f5ef !important;
+    background-image:
+        radial-gradient(ellipse at 50% 40%, rgba(22, 131, 74, 0.08), transparent 60%) !important;
+}
+
+h1, h2, h3, h4 {
+    color: #16834a !important;
+}
+
+p, li {
+    color: #1c1f1d !important;
 }

@@ -1,10 +1,4 @@
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
-
-/* Tablets */
 @media (max-width: 900px) {
-
     :root {
         --padding: 22px;
     }
@@ -31,7 +25,6 @@
     }
 }
 
-/* Mobile devices */
 @media (max-width: 600px) {
 
     html {
@@ -48,8 +41,6 @@
         padding-right: 20px;
     }
 
-    /* NAVIGATION */
-
     .nav-container {
         min-height: 65px;
         padding: 0 16px;
@@ -62,8 +53,6 @@
     .nav-links {
         width: 240px;
     }
-
-    /* HERO */
 
     #hero {
         min-height: 100svh;
@@ -86,13 +75,10 @@
         margin: 20px 0;
     }
 
-    .explore-work,
-    .contact-me {
+    .explore-work {
         margin: 8px 4px;
         max-width: 100%;
     }
-
-    /* ABOUT */
 
     #about {
         padding: 85px 0;
@@ -142,8 +128,6 @@
         font-size: 12px;
         padding: 8px 10px;
     }
-
-    /* TECH STACK */
 
     #tech-stack {
         padding: 70px 0;
@@ -205,8 +189,6 @@
         text-align: center;
     }
 
-    /* SKILLS */
-
     #skills {
         padding: 85px 0;
     }
@@ -224,8 +206,6 @@
         grid-template-columns: 1fr;
     }
 
-    /* PROJECTS */
-
     #projects {
         padding: 85px 0;
     }
@@ -235,8 +215,6 @@
         min-width: 0;
         margin: 12px 0;
     }
-
-    /* CONTACT */
 
     #contact {
         padding: 85px 0;
@@ -286,8 +264,6 @@
         box-sizing: border-box;
     }
 
-    /* FOOTER */
-
     .footer-top,
     .footer-bottom {
         flex-direction: column;
@@ -302,17 +278,13 @@
         margin-top: 30px;
     }
 
-    /* CURSOR */
-
     .cursor,
     .cursor-follower {
         display: none !important;
     }
 }
 
-/* Small phones */
 @media (max-width: 380px) {
-
     .container {
         padding-left: 16px;
         padding-right: 16px;
